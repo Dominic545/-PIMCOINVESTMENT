@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -90,6 +89,7 @@ td strong{color:var(--navy)}
 .page{display:none}
 .page.active{display:block}
 .mobilebar{display:none}
+.mobile-more-backdrop{display:none}
 .footer{background:#0c2439;color:#b7c7d1;padding:24px 32px;font-size:10px}
 .listrows{display:grid;gap:0}
 .listrow{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font-size:11px}
@@ -105,28 +105,65 @@ td strong{color:var(--navy)}
 .heroart{min-height:190px}
 }
 @media(max-width:650px){
-body{background:#fff}
-.shell{margin:0}
+body{background:#f5f8fa;overflow-x:hidden}
+.shell{margin:0;border:0;min-height:100vh;box-shadow:none}
 .topbar{display:none}
-.layout{display:block}
+.layout{display:block;min-height:0}
 .sidebar{display:none}
-.header{height:60px;padding:0 16px}
-.header:before{content:"PIM CO";font:800 20px Georgia;letter-spacing:2px;color:var(--navy)}
+.header{height:62px;padding:0 14px;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(14px)}
+.header:before{content:"PIM CO";font:800 19px Georgia;letter-spacing:2px;color:var(--navy)}
 .crumb{display:none}
-.headright{margin-left:auto}
-.content{padding:22px 16px}
-.titleline h1{font-size:29px}
-.titleline{align-items:flex-start;flex-direction:column}
-.stats{grid-template-columns:1fr 1fr}
-.panels,.two{grid-template-columns:1fr}
-.cards{grid-template-columns:1fr}
-.hero{padding:30px 18px;grid-template-columns:1fr}
-.hero h1{font-size:35px}
-.heroart{min-height:190px}
-.mobilebar{display:flex;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:11px 3px;font-size:9px;color:#60717d;z-index:10}
-.mobilebar button{border:0;background:none;color:inherit;font-size:9px;flex:1}
-.mobilebar button:focus{color:var(--blue)}
-.footer{padding:18px}
+.headright{margin-left:auto;gap:8px}
+.headright .smallmuted{display:none}
+.headright select{max-width:88px!important;padding:6px 5px!important}
+.headright .demo{font-size:8px;padding:5px 6px}
+.content{padding:19px 13px 108px;max-width:100%;overflow:hidden}
+.titleline h1{font-size:28px;line-height:1.12}
+.titleline{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:17px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat,.panel,.tile{padding:14px;min-width:0}
+.stat strong{font-size:clamp(17px,5vw,21px);overflow-wrap:anywhere;letter-spacing:-.8px}
+.stat label{font-size:9px;letter-spacing:.5px}
+.panels,.two{grid-template-columns:minmax(0,1fr);gap:12px}
+.cards{grid-template-columns:minmax(0,1fr)}
+.hero{padding:28px 16px;grid-template-columns:minmax(0,1fr);gap:20px}
+.hero h1{font-size:34px}
+.heroart{min-height:180px}
+.panel{min-width:0;overflow:hidden}
+.tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chart-shell{height:250px;min-width:0;width:100%;overflow:hidden}
+.pulse-wrap{padding:13px!important;margin:12px 0;border-radius:12px}
+.pulse-head{gap:8px}
+.pulse-head h2{font-size:20px!important}
+.pulse-price{font-size:25px!important}
+.pulse-chart{height:230px!important;width:100%;max-width:100%;margin-top:10px}
+.pulse-tape{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.pulse-tape div{padding:9px;min-width:0}
+.pulse-balances{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pulse-balance{padding:11px;min-width:0}
+.pulse-balance strong{font-size:17px!important;overflow-wrap:anywhere}
+.portfolio-chart-wrap{padding:12px!important;min-width:0}
+.portfolio-canvas{height:235px!important;width:100%;max-width:100%}
+.portfolio-chart-meta{align-items:flex-start}
+.portfolio-chart-meta strong{font-size:21px!important}
+.mobilebar{display:flex;position:fixed;left:0;right:0;bottom:0;height:68px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:1px solid #dfe7ec;justify-content:space-around;align-items:center;z-index:50;box-shadow:0 -8px 24px rgba(16,44,70,.07)}
+.mobilebar button{border:0;background:transparent;color:#71808d;font-size:9px;line-height:1.2;flex:1;min-width:0;padding:3px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:600}
+.mobilebar button svg{width:21px;height:21px;display:block}
+.mobilebar button.active,.mobilebar button:focus{color:var(--blue)}
+.mobilebar button.active svg{stroke-width:2.2}
+.mobile-more-backdrop{display:block;position:fixed;inset:0;background:rgba(13,31,45,.38);z-index:60;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.mobile-more-backdrop.open{opacity:1;visibility:visible}
+.mobile-more-sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:12px 16px calc(18px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto;transform:translateY(20px);transition:transform .22s ease;box-shadow:0 -15px 45px rgba(15,40,58,.16)}
+.mobile-more-backdrop.open .mobile-more-sheet{transform:translateY(0)}
+.mobile-more-grip{width:38px;height:4px;border-radius:10px;background:#d7e0e6;margin:0 auto 14px}
+.mobile-more-title{font:700 21px Georgia,serif;color:var(--navy);margin:0 0 5px}
+.mobile-more-sub{font-size:11px;color:#71808d;margin-bottom:15px}
+.mobile-more-group{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#8998a3;margin:15px 0 8px}
+.mobile-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mobile-more-grid button{min-height:76px;border:1px solid #e3eaf0;border-radius:11px;background:#f9fbfc;color:#284358;padding:10px 5px;font-size:10px;font-weight:650;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center}
+.mobile-more-grid button svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:1.7}
+.mobile-more-grid button:active{background:#edf4f8;border-color:#aac4d4}
+.footer{padding:18px;margin-bottom:68px}
 }
 
 .chart-empty{height:190px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:11px;border:1px dashed var(--line);background:#fafcfd;padding:18px}
@@ -156,6 +193,7 @@ body{background:#fff}
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--pim-green:#159b68;--pim-red:#df4652;--pim-grid:#e9eef2;--pim-axis:#687786;--pim-ink:#142b3e}
 body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+/* Consistent, premium financial numerals across every balance and figure. */
 .stat strong,.pulse-price,.portfolio-chart-meta strong,.pulse-wallet h2,.pulse-balance strong,
 .pulse-tape span,.portfolio-chart-meta span,.listrow strong,td strong{
  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;
@@ -184,13 +222,39 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 .stat{transition:transform .22s ease,box-shadow .22s ease}.stat:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(16,44,70,.09)}
 @media(max-width:650px){.pulse-chart{height:245px!important}.portfolio-canvas{height:240px!important}.stat strong{font-size:20px}.pulse-price{font-size:27px!important}.pulse-wallet h2{font-size:27px!important}}
 </style>
-</head><body>
+
+</head>
+<body>
+
+<!-- REAL VECTOR ICONS USED BY THE NAVIGATION -->
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9 21v-7h6v7"/></symbol>
-<symbol id="i-market" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m6 15 4-5 4 3 6-8"/><path d="M16 5h4v4"/></symbol>
-<symbol id="i-portfolio" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2"/><path d="M3 12h18"/><path d="M10 12v2h4v-2"/></symbol>
-<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 6.5h15a2 2 0 0 1 2 2V20H5a2 2 0 0 1-2-2V6.5Z"/><path d="M4 6.5 17 4a2 2 0 0 1 2 2v.5"/><path d="M21 11h-6a2 2 0 0 0 0 4h6"/><path d="M16 13h.01"/></symbol>
-<symbol id="i-account" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24">
+<path d="M3 10.5 12 3l9 7.5"/>
+<path d="M5.5 9.5V21h13V9.5"/>
+<path d="M9 21v-7h6v7"/>
+</symbol>
+<symbol id="i-market" viewBox="0 0 24 24">
+<path d="M3 3v18h18"/>
+<path d="m6 15 4-5 4 3 6-8"/>
+<path d="M16 5h4v4"/>
+</symbol>
+<symbol id="i-portfolio" viewBox="0 0 24 24">
+<rect x="3" y="6" width="18" height="14" rx="2"/>
+<path d="M8 6V4h8v2"/>
+<path d="M3 12h18"/>
+<path d="M10 12v2h4v-2"/>
+</symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24">
+<path d="M4 6.5h15a2 2 0 0 1 2 2V20H5a2 2 0 0 1-2-2V6.5Z"/>
+<path d="M4 6.5 17 4a2 2 0 0 1 2 2v.5"/>
+<path d="M21 11h-6a2 2 0 0 0 0 4h6"/>
+<path d="M16 13h.01"/>
+</symbol>
+<symbol id="i-account" viewBox="0 0 24 24">
+<circle cx="12" cy="8" r="4"/>
+<path d="M4 21a8 8 0 0 1 16 0"/>
+</symbol>
+
 <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></symbol>
 <symbol id="i-crypto" viewBox="0 0 24 24"><path d="M12 2 21 12 12 22 3 12 12 2Z"/><path d="M12 6v12M8.5 9h5a2 2 0 0 1 0 4h-3a2 2 0 0 0 0 4h5"/></symbol>
 <symbol id="i-funds" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></symbol>
@@ -204,7 +268,11 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 
 <div class="topline"></div>
 <div class="shell" id="device">
-<div class="topbar"><strong>PIM CO&nbsp; / &nbsp;INVESTMENT PLATFORM</strong><span>DESIGN PREVIEW · DEMONSTRATION DATA ONLY</span></div>
+<div class="topbar">
+<strong>PIM CO&nbsp; / &nbsp;INVESTMENT PLATFORM</strong>
+<span>DESIGN PREVIEW · DEMONSTRATION DATA ONLY</span>
+</div>
+
 <div class="layout">
 <aside class="sidebar">
 <div class="brand">PIM CO<small>INVESTMENT PLATFORM</small></div>
@@ -214,11 +282,13 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 <button data-page="dashboard"><svg class="navico"><use href="#i-dashboard"/></svg>Dashboard</button>
 <button data-page="markets"><svg class="navico"><use href="#i-market"/></svg>Markets</button>
 <button data-page="crypto"><svg class="navico"><use href="#i-crypto"/></svg>Cryptocurrency</button>
+
 <div class="navlabel">INVESTMENTS</div>
 <button data-page="bitcoin"><span>₿</span>Bitcoin investment</button>
 <button data-page="funds"><svg class="navico"><use href="#i-funds"/></svg>Investment funds</button>
 <button data-page="longterm"><svg class="navico"><use href="#i-time"/></svg>Long-term investing</button>
 <button data-page="portfolio"><svg class="navico"><use href="#i-portfolio"/></svg>Portfolio</button>
+
 <div class="navlabel">ACCOUNT</div>
 <button data-page="wallet"><svg class="navico"><use href="#i-wallet"/></svg>Wallet</button>
 <button data-page="deposit"><svg class="navico"><use href="#i-plus"/></svg>Deposit</button>
@@ -226,6 +296,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 <button data-page="transactions"><svg class="navico"><use href="#i-transactions"/></svg>Transactions</button>
 <button data-page="profile"><svg class="navico"><use href="#i-account"/></svg>Profile</button>
 <button data-page="security"><svg class="navico"><use href="#i-security"/></svg>Security & settings</button>
+
 <div class="navlabel">ACCESS</div>
 <button data-page="register"><span>＋</span>Register</button>
 <button data-page="login"><svg class="navico"><use href="#i-login"/></svg>Login</button>
@@ -242,6 +313,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 </header>
 
 <main id="pages">
+
 <section class="page active" id="home">
 <div class="hero">
 <div>
@@ -254,7 +326,11 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 </div>
 <p class="smallmuted" style="margin-top:22px"></p>
 </div>
-<div class="heroart"><span>PIM CO / INVESTMENT PERSPECTIVES</span><strong>Clarity for a changing investment landscape.</strong><span>RESEARCH · PORTFOLIO VISIBILITY · CLIENT TOOLS</span></div>
+<div class="heroart">
+<span>PIM CO / INVESTMENT PERSPECTIVES</span>
+<strong>Clarity for a changing investment landscape.</strong>
+<span>RESEARCH · PORTFOLIO VISIBILITY · CLIENT TOOLS</span>
+</div>
 </div>
 <div class="content">
 <div class="grid stats">
@@ -284,12 +360,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 <div class="grid panels">
 <div class="panel">
 <div class="panelhead"><h3>Portfolio performance</h3><span class="smallmuted">SIMULATED · 6 MONTHS</span></div>
-<div class="pulse-wrap" id="demoPulse">
-<div class="pulse-head"><div><div class="pulse-muted">LIVE-STYLE MARKET SIMULATION <span class="pulse-chip">DEMO · NOT REAL-TIME EXCHANGE DATA</span></div><h2>Market Pulse</h2><div class="pulse-price" id="pulsePrice">$68,420.50</div><div class="pulse-green" id="pulseChange">+0.84% today</div></div><div class="pulse-chip">● SIMULATION RUNNING</div></div>
-<canvas class="pulse-chart" id="pulseCanvas"></canvas>
-<div class="pulse-tape"><div><b>BTC / USD</b><span id="tapeBtc">+0.84%</span></div><div><b>ETH / USD</b><span id="tapeEth">+1.12%</span></div><div><b>S&amp;P 500</b><span id="tapeSp">+0.36%</span></div><div><b>NASDAQ</b><span id="tapeNas">+0.71%</span></div></div>
-<div class="pulse-ticker"><span>MARKET WATCH&nbsp; • &nbsp;<strong>BTC</strong> $68,420.50&nbsp; +0.84% &nbsp;•&nbsp; <strong>ETH</strong> $3,540.20&nbsp; +1.12% &nbsp;•&nbsp; <strong>SPX</strong> 5,812.40&nbsp; +0.36% &nbsp;•&nbsp; <strong>NASDAQ</strong> 18,204.60&nbsp; +0.71% &nbsp;•&nbsp; DEMO DATA ONLY&nbsp; •</span></div>
-</div>
+<div class="pulse-wrap" id="demoPulse"><div class="pulse-head"><div><div class="pulse-muted">LIVE-STYLE MARKET SIMULATION <span class="pulse-chip">DEMO · NOT REAL-TIME EXCHANGE DATA</span></div><h2>Market Pulse</h2><div class="pulse-price" id="pulsePrice">$68,420.50</div><div class="pulse-green" id="pulseChange">+0.84% today</div></div><div class="pulse-chip">● SIMULATION RUNNING</div></div><canvas class="pulse-chart" id="pulseCanvas"></canvas><div class="pulse-tape"><div><b>BTC / USD</b><span id="tapeBtc">+0.84%</span></div><div><b>ETH / USD</b><span id="tapeEth">+1.12%</span></div><div><b>S&amp;P 500</b><span id="tapeSp">+0.36%</span></div><div><b>NASDAQ</b><span id="tapeNas">+0.71%</span></div></div><div class="pulse-ticker"><span>MARKET WATCH&nbsp; • &nbsp;<strong>BTC</strong> $68,420.50&nbsp; +0.84% &nbsp;•&nbsp; <strong>ETH</strong> $3,540.20&nbsp; +1.12% &nbsp;•&nbsp; <strong>SPX</strong> 5,812.40&nbsp; +0.36% &nbsp;•&nbsp; <strong>NASDAQ</strong> 18,204.60&nbsp; +0.71% &nbsp;•&nbsp; DEMO DATA ONLY&nbsp; •</span></div></div>
 </div>
 <div class="panel">
 <h3>Asset allocation</h3>
@@ -310,7 +381,9 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 </tbody></table></div>
 </div>
 </div>
-</section><section class="page" id="markets">
+</section>
+
+<section class="page" id="markets">
 <div class="content">
 <div class="titleline"><div><div class="eyebrow">MARKET INTELLIGENCE</div><h1>Markets overview.</h1><div class="sub">Market categories and illustrative data presentation</div></div><span class="demo">SAMPLE DATA</span></div>
 <div class="notice warn">No live market data feed is connected in this design preview. The figures below are placeholders and are not current quotes.</div>
@@ -333,31 +406,33 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 <div class="content">
 <div class="titleline"><div><div class="eyebrow">DIGITAL ASSET MARKETS</div><h1>Cryptocurrency.</h1><div class="sub">Major assets · live public market data</div></div><span class="demo">SIMULATED VIEW</span></div>
 <div class="notice">Market prices and historical data are requested from CoinGecko. Data availability depends on the public API, network access and rate limits. Market data does not execute trades.</div>
+
 <div class="panel" style="margin-bottom:16px">
-<div class="panelhead"><div><h3 id="selectedCoinTitle">Bitcoin (BTC)</h3><div class="smallmuted" id="selectedCoinPrice">Loading current market price…</div></div><span class="tag" id="marketConnectionStatus">Connecting to CoinGecko</span></div>
-<div class="market-controls">
-<label class="smallmuted" for="coinSelect">Asset</label>
-<select id="coinSelect">
-<option value="bitcoin">Bitcoin (BTC)</option><option value="ethereum">Ethereum (ETH)</option>
-<option value="tether">Tether (USDT)</option><option value="usd-coin">USD Coin (USDC)</option>
-<option value="binancecoin">BNB</option><option value="ripple">XRP</option>
-<option value="solana">Solana (SOL)</option><option value="tron">TRON (TRX)</option>
-<option value="litecoin">Litecoin (LTC)</option><option value="dogecoin">Dogecoin (DOGE)</option>
-<option value="cardano">Cardano (ADA)</option>
-</select>
-</div>
-<div class="chart-toolbar" id="rangeButtons">
-<button type="button" data-days="1" data-range="1H">1H</button>
-<button type="button" data-days="1" data-range="24H" class="active">24H</button>
-<button type="button" data-days="7" data-range="7D">7D</button>
-<button type="button" data-days="30" data-range="1M">1M</button>
-<button type="button" data-days="365" data-range="1Y">1Y</button>
-</div>
-<div id="cryptoChart" class="chart-shell"></div>
-<div class="market-meta"><span id="marketSource">Source: CoinGecko public market-data API</span><span id="marketUpdated">Last updated: waiting for data</span></div>
-<div id="marketError" class="smallmuted" role="status" style="margin-top:8px"></div>
+  <div class="panelhead"><div><h3 id="selectedCoinTitle">Bitcoin (BTC)</h3><div class="smallmuted" id="selectedCoinPrice">Loading current market price…</div></div><span class="tag" id="marketConnectionStatus">Connecting to CoinGecko</span></div>
+  <div class="market-controls">
+    <label class="smallmuted" for="coinSelect">Asset</label>
+    <select id="coinSelect">
+      <option value="bitcoin">Bitcoin (BTC)</option><option value="ethereum">Ethereum (ETH)</option>
+      <option value="tether">Tether (USDT)</option><option value="usd-coin">USD Coin (USDC)</option>
+      <option value="binancecoin">BNB</option><option value="ripple">XRP</option>
+      <option value="solana">Solana (SOL)</option><option value="tron">TRON (TRX)</option>
+      <option value="litecoin">Litecoin (LTC)</option><option value="dogecoin">Dogecoin (DOGE)</option>
+      <option value="cardano">Cardano (ADA)</option>
+    </select>
+  </div>
+  <div class="chart-toolbar" id="rangeButtons">
+    <button type="button" data-days="1" data-range="1H">1H</button>
+    <button type="button" data-days="1" data-range="24H" class="active">24H</button>
+    <button type="button" data-days="7" data-range="7D">7D</button>
+    <button type="button" data-days="30" data-range="1M">1M</button>
+    <button type="button" data-days="365" data-range="1Y">1Y</button>
+  </div>
+  <div id="cryptoChart" class="chart-shell"></div>
+  <div class="market-meta"><span id="marketSource">Source: CoinGecko public market-data API</span><span id="marketUpdated">Last updated: waiting for data</span></div>
+  <div id="marketError" class="smallmuted" role="status" style="margin-top:8px"></div>
 </div>
 <div class="advice">Invest wisely. Diversify your portfolio, understand the risks and make informed decisions before committing your capital.</div>
+
 <div class="panel"><h3>Digital asset watchlist</h3><div class="tablewrap"><table><thead><tr><th>Asset</th><th>Symbol</th><th>Indicative price</th><th>24h movement</th><th>Market status</th></tr></thead><tbody>
 <tr><td><div class="coin"><span class="coinicon">₿</span><strong>Bitcoin</strong></div></td><td>BTC</td><td><span data-price="BTC">—</span></td><td>—</td><td><span data-change="BTC">—</span></td><td><span class="tag" data-status="BTC">Waiting</span></td></tr>
 <tr><td><div class="coin"><span class="coinicon">Ξ</span><strong>Ethereum</strong></div></td><td>ETH</td><td><span data-price="ETH">—</span></td><td>—</td><td><span data-change="ETH">—</span></td><td><span class="tag" data-status="ETH">Waiting</span></td></tr>
@@ -430,13 +505,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 <div class="stat"><label>Simulated profit</label><strong class="positive">+$5,145.00</strong><span class="sub">Illustrative return</span></div>
 </div>
 <div class="grid panels" style="margin-top:16px">
-<div class="panel"><div class="panelhead"><h3>Portfolio performance</h3><span class="demo">DEMO · 30 DAYS</span></div>
-<div class="portfolio-chart-wrap">
-<div class="portfolio-chart-meta"><strong id="portfolioChartValue">$128,450.00</strong><span id="portfolioChartChange">+4.82% · simulated</span></div>
-<canvas id="portfolioCanvas" class="portfolio-canvas" aria-label="Illustrative portfolio performance chart"></canvas>
-<div class="chart-toolbar"><span class="tag">1D</span><span class="tag">1W</span><span class="tag goldtag">1M</span><span class="tag">1Y</span><span class="tag">ALL</span></div>
-</div>
-</div>
+<div class="panel"><div class="panelhead"><h3>Portfolio performance</h3><span class="demo">DEMO · 30 DAYS</span></div><div class="portfolio-chart-wrap"><div class="portfolio-chart-meta"><strong id="portfolioChartValue">$128,450.00</strong><span id="portfolioChartChange">+4.82% · simulated</span></div><canvas id="portfolioCanvas" class="portfolio-canvas" aria-label="Illustrative portfolio performance chart"></canvas><div class="chart-toolbar"><span class="tag">1D</span><span class="tag">1W</span><span class="tag goldtag">1M</span><span class="tag">1Y</span><span class="tag">ALL</span></div></div></div>
 <div class="panel"><h3>Asset allocation</h3><div class="allocation"><div class="donut"></div><div class="legend"><span><i style="background:#173f5d"></i>Fixed income · 42%</span><span><i style="background:#4386a8"></i>Equities · 26%</span><span><i style="background:#b18a4a"></i>Digital assets · 15%</span><span><i style="background:#a8c2d0"></i>Cash · 17%</span></div></div><div class="portfolio-allocation-total"><span>Invested assets</span><strong>$85,600.00</strong></div></div>
 </div>
 <div class="panel" style="margin-top:16px"><h3>Investment history</h3><div class="tablewrap"><table><thead><tr><th>Investment</th><th>Start date</th><th>Maturity</th><th>Amount</th><th>Status</th></tr></thead><tbody>
@@ -470,6 +539,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 <div class="field"><label>Configured BNB Smart Chain (BEP20) receiving address</label>
 <div class="copy-address">0xf32C94be52F26E3387529d57b26ec780470E916a</div>
 <div class="smallmuted">Chain ID: 56 · Displayed for configuration reference only. Deposits remain disabled; do not transfer funds until server-side verification and live deposit activation have been completed.</div></div>
+
 <div class="field"><label>Payment method</label><select><option>Select a method</option><option>Bank transfer — future integration</option><option>Crypto transfer — future integration</option></select></div>
 <div class="field"><label>Deposit amount</label><input placeholder="Enter amount"></div>
 <div class="field"><label>Currency</label><select><option>USD — US dollar</option><option>GBP — British pound</option><option>USD — US dollar</option><option>GBP — British pound</option></select></div>
@@ -620,16 +690,50 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 <div class="panel" style="margin-top:15px"><h3>Administrator audit history</h3><p class="sub">Every future admin action must record administrator identity, affected user, previous and new ledger values, reason, timestamp and request reference.</p></div>
 </div>
 </section>
-</main><div class="mobilebar">
-<button data-go="home"><svg class="mobileico"><use href="#i-home"/></svg>Home</button>
-<button data-go="markets"><svg class="mobileico"><use href="#i-market"/></svg>Markets</button>
-<button data-go="portfolio"><svg class="mobileico"><use href="#i-portfolio"/></svg>Portfolio</button>
-<button data-go="wallet"><svg class="mobileico"><use href="#i-wallet"/></svg>Wallet</button>
-<button data-go="profile"><svg class="mobileico"><use href="#i-account"/></svg>Account</button>
+
+</main>
+
+<div class="mobilebar" aria-label="Main mobile navigation">
+<button data-go="home" class="active"><svg class="mobileico"><use href="#i-home"/></svg><span>Home</span></button>
+<button data-go="markets"><svg class="mobileico"><use href="#i-market"/></svg><span>Markets</span></button>
+<button data-go="portfolio"><svg class="mobileico"><use href="#i-portfolio"/></svg><span>Portfolio</span></button>
+<button data-go="wallet"><svg class="mobileico"><use href="#i-wallet"/></svg><span>Wallet</span></button>
+<button type="button" id="mobileMoreButton" aria-haspopup="dialog" aria-expanded="false"><svg class="mobileico" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>More</span></button>
 </div>
+<div class="mobile-more-backdrop" id="mobileMoreBackdrop" aria-hidden="true">
+ <div class="mobile-more-sheet" role="dialog" aria-modal="true" aria-label="All platform sections">
+  <div class="mobile-more-grip"></div>
+  <h2 class="mobile-more-title">Explore PIM CO</h2>
+  <div class="mobile-more-sub">All your investment and account sections in one place</div>
+  <div class="mobile-more-group">OVERVIEW</div>
+  <div class="mobile-more-grid">
+   <button data-go="dashboard"><svg><use href="#i-dashboard"/></svg>Dashboard</button>
+   <button data-go="crypto"><svg><use href="#i-crypto"/></svg>Cryptocurrency</button>
+   <button data-go="bitcoin"><svg viewBox="0 0 24 24"><path d="M14.5 5.5c2.2.4 3.1 1.7 2.8 3.4-.2 1.2-1 1.8-2 2.1 1.8.4 2.7 1.7 2.4 3.5-.4 2.1-2.1 3.2-5 3.4v2.1h-1.8v-2H9v2H7.2v-2H5v-1.8h1.6V7.3H5V5.5h2.2v-2H9v2h1.8v-2h1.8v2h1.9Z"/><path d="M9 7.5h3.1c1.6 0 2.4.6 2.2 1.7-.2 1-1 1.4-2.5 1.4H9Zm0 5h3.6c1.7 0 2.5.6 2.3 1.8-.2 1.1-1.1 1.6-2.7 1.6H9Z"/></svg>Bitcoin</button>
+   <button data-go="markets"><svg><use href="#i-market"/></svg>Markets</button>
+   <button data-go="funds"><svg><use href="#i-funds"/></svg>Investment funds</button>
+   <button data-go="longterm"><svg><use href="#i-time"/></svg>Long-term</button>
+  </div>
+  <div class="mobile-more-group">ACCOUNT & ACTIVITY</div>
+  <div class="mobile-more-grid">
+   <button data-go="transactions"><svg><use href="#i-transactions"/></svg>Transactions</button>
+   <button data-go="deposit"><svg><use href="#i-plus"/></svg>Deposit</button>
+   <button data-go="withdraw"><svg><use href="#i-withdraw"/></svg>Withdrawal</button>
+   <button data-go="profile"><svg><use href="#i-account"/></svg>Profile</button>
+   <button data-go="security"><svg><use href="#i-security"/></svg>Security</button>
+   <button data-go="register"><svg><use href="#i-account"/></svg>Register</button>
+   <button data-go="login"><svg><use href="#i-login"/></svg>Login</button>
+   <button data-go="verify"><svg><use href="#i-security"/></svg>Email verification</button>
+   <button data-go="admin"><svg><use href="#i-dashboard"/></svg>Admin preview</button>
+  </div>
+  <div style="display:flex;justify-content:flex-end;margin-top:14px"><button type="button" id="mobileMoreClose" class="btn secondary">Close</button></div>
+ </div>
+</div>
+
 <footer class="footer"></footer>
 </div>
 </div>
+
 
 <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
 <script>
@@ -643,10 +747,20 @@ function show(id){
  if(!names[id]) id="home";
  document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===id));
  document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.page===id));
+ document.querySelectorAll(".mobilebar button[data-go]").forEach(button=>button.classList.toggle("active",button.dataset.go===id));
+ closeMobileMore();
  document.getElementById("crumb").textContent=names[id];
  window.scrollTo({top:0,behavior:"smooth"});
  requestAnimationFrame(()=>{if(window.refreshPulseChart)window.refreshPulseChart();if(window.refreshPortfolioChart)window.refreshPortfolioChart();if(id==="crypto" && window.loadCryptoMarket) window.loadCryptoMarket();});
 }
+const mobileMoreBackdrop=document.getElementById("mobileMoreBackdrop");
+const mobileMoreButton=document.getElementById("mobileMoreButton");
+function openMobileMore(){if(!mobileMoreBackdrop)return;mobileMoreBackdrop.classList.add("open");mobileMoreBackdrop.setAttribute("aria-hidden","false");mobileMoreButton?.setAttribute("aria-expanded","true");document.body.style.overflow="hidden";}
+function closeMobileMore(){if(!mobileMoreBackdrop)return;mobileMoreBackdrop.classList.remove("open");mobileMoreBackdrop.setAttribute("aria-hidden","true");mobileMoreButton?.setAttribute("aria-expanded","false");document.body.style.overflow="";}
+mobileMoreButton?.addEventListener("click",openMobileMore);
+document.getElementById("mobileMoreClose")?.addEventListener("click",closeMobileMore);
+mobileMoreBackdrop?.addEventListener("click",event=>{if(event.target===mobileMoreBackdrop)closeMobileMore();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMobileMore();});
 document.addEventListener("click",event=>{
  const button=event.target.closest("[data-page],[data-go]");
  if(!button)return;
@@ -755,6 +869,7 @@ document.getElementById("currencySelect")?.addEventListener("change",e=>{
 window.addEventListener("load",()=>{if(document.getElementById("crypto").classList.contains("active"))window.loadCryptoMarket();});
 </script>
 
+
 <script id="pulse-simulation">
 (()=>{
  const GREEN='#159b68',RED='#df4652',GRID='#e9eef2',AXIS='#687786',INK='#243b4d';
@@ -772,35 +887,41 @@ window.addEventListener("load",()=>{if(document.getElementById("crypto").classLi
    const dpr=window.devicePixelRatio||1;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
    ctx.fillStyle='#f8fafc';ctx.fillRect(0,0,w,h);
-   const left=12,right=w-82,top=13,bottom=h-28,plotW=right-left,plotH=bottom-top;
+   const compact=w<390,axisWidth=compact?59:82,left=compact?8:12,right=w-axisWidth,top=13,bottom=h-28,plotW=Math.max(90,right-left),plotH=bottom-top;
    const min0=Math.min(...data.map(v=>v.l)),max0=Math.max(...data.map(v=>v.h));
    const pad=(max0-min0)*.10||priceStart*.002;const min=min0-pad,max=max0+pad,range=max-min||1;
    const y=v=>bottom-((v-min)/range)*plotH;
-   ctx.font='10px Inter, sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
+   // Light horizontal and vertical guides, with dedicated right-hand price scale.
+   ctx.font=compact?'8px Inter, sans-serif':'10px Inter, sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
    for(let i=0;i<=6;i++){
     const value=max-range*i/6,yy=y(value);
     ctx.strokeStyle=GRID;ctx.lineWidth=1;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();
-    ctx.fillStyle=AXIS;ctx.fillText(value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),right+9,yy);
+    ctx.fillStyle=AXIS;ctx.fillText(value.toLocaleString('en-US',{minimumFractionDigits:compact?0:2,maximumFractionDigits:compact?0:2}),right+(compact?5:9),yy);
    }
    for(let i=0;i<=6;i++){
     const xx=left+plotW*i/6;ctx.strokeStyle='#f0f3f6';ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,bottom);ctx.stroke();
    }
+   // Subtle supply/resistance band and support/resistance reference levels.
    const resistance=min+range*.82,support=min+range*.13;
    ctx.fillStyle='rgba(223,70,82,.055)';ctx.fillRect(left,top,plotW,Math.max(8,y(resistance)-top));
    ctx.strokeStyle='rgba(223,70,82,.58)';ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(left,y(resistance));ctx.lineTo(right,y(resistance));ctx.stroke();
    ctx.strokeStyle='rgba(21,155,104,.48)';ctx.beginPath();ctx.moveTo(left,y(support));ctx.lineTo(right,y(support));ctx.stroke();ctx.setLineDash([]);
+   // Volume bars along the lower edge, behind the candle bodies.
    const step=plotW/data.length,cw=Math.max(2.4,step*.58),volBase=bottom;
    data.forEach((v,i)=>{const x=left+i*step+step/2;const col=v.c>=v.o?GREEN:RED;ctx.globalAlpha=.20;ctx.fillStyle=col;ctx.fillRect(x-cw/2,volBase-4-v.v*plotH*.12,cw,v.v*plotH*.12);ctx.globalAlpha=1;});
+   // Realistic candle bodies and thin high/low wicks.
    data.forEach((v,i)=>{
     const x=left+i*step+step/2,up=v.c>=v.o,col=up?GREEN:RED;
     ctx.strokeStyle=col;ctx.lineWidth=1.15;ctx.beginPath();ctx.moveTo(x,y(v.h));ctx.lineTo(x,y(v.l));ctx.stroke();
     const yo=y(v.o),yc=y(v.c),bodyTop=Math.min(yo,yc),bodyH=Math.max(1.8,Math.abs(yc-yo));
     ctx.fillStyle=col;ctx.fillRect(x-cw/2,bodyTop,cw,bodyH);
    });
+   // Dashed current-price trace and coloured price marker at the right edge.
    const last=data[data.length-1],lastY=y(last.c),lastCol=last.c>=last.o?GREEN:RED;
    ctx.strokeStyle=lastCol;ctx.lineWidth=1.15;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(left,lastY);ctx.lineTo(right,lastY);ctx.stroke();ctx.setLineDash([]);
-   ctx.fillStyle=lastCol;ctx.fillRect(right+3,lastY-10,76,20);
-   ctx.fillStyle='#fff';ctx.font='700 10px Inter, sans-serif';ctx.textAlign='center';ctx.fillText(last.c.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),right+41,lastY);
+   const markerWidth=compact?54:76;ctx.fillStyle=lastCol;ctx.fillRect(right+2,lastY-9,markerWidth,18);
+   ctx.fillStyle='#fff';ctx.font=compact?'700 8px Inter, sans-serif':'700 10px Inter, sans-serif';ctx.textAlign='center';ctx.fillText(last.c.toLocaleString('en-US',{minimumFractionDigits:compact?0:2,maximumFractionDigits:compact?0:2}),right+2+markerWidth/2,lastY);
+   // Time labels, spaced like a trading terminal.
    ctx.fillStyle=AXIS;ctx.font='9px Inter, sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';
    ['09:00','10:00','11:00','12:00','13:00','14:00','15:00'].forEach((label,i)=>ctx.fillText(label,left+plotW*i/6,h-8));
   }
