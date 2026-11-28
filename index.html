@@ -223,6 +223,40 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 @media(max-width:650px){.pulse-chart{height:245px!important}.portfolio-canvas{height:240px!important}.stat strong{font-size:20px}.pulse-price{font-size:27px!important}.pulse-wallet h2{font-size:27px!important}}
 </style>
 
+
+<style id="pimco-refined-assets-mobile">
+/* Refined typography: lighter, cleaner financial interface */
+body,button,input,select,textarea{font-weight:400}
+.nav button,.mobilebar button,.mobile-more-grid button{font-weight:500}
+.btn,.demo,.eyebrow,.navlabel,.stat label,.field label{font-weight:600}
+.stat strong,.pulse-price,.portfolio-chart-meta strong,.pulse-wallet h2,.pulse-balance strong,.pulse-tape span,.listrow strong,td strong{font-weight:500!important;letter-spacing:-.55px!important}
+.pulse-head h2,.panel h3,.tile h3{font-weight:400!important}
+.pulse-tape b{font-weight:500}
+.demo-tag{font-weight:600}
+.coinicon{overflow:hidden;padding:0;background:#fff;border:1px solid #edf0f3}
+.coinicon img,.asset-logo{width:100%;height:100%;object-fit:contain;display:block}
+.coinicon img{padding:3px}
+.asset-heading{display:flex;align-items:center;gap:10px}
+.asset-heading .asset-logo{width:30px;height:30px;flex:none}
+#cryptoChart{min-width:0;max-width:100%;touch-action:pan-y}
+.chart-shell{min-width:0;max-width:100%;overflow:hidden}
+@media(max-width:650px){
+ .chart-shell{height:clamp(235px,68vw,285px)!important;width:100%;min-width:0}
+ #cryptoChart{height:100%;width:100%;min-width:0}
+ .panel:has(#cryptoChart){padding:12px!important}
+ .panel:has(#cryptoChart) .panelhead{align-items:flex-start;gap:8px}
+ .panel:has(#cryptoChart) .panelhead h3{font-size:18px}
+ .market-controls{gap:7px}
+ .market-controls select{max-width:100%;min-width:0;flex:1}
+ .chart-toolbar{gap:5px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+ .chart-toolbar button{flex:0 0 auto;padding:7px 10px}
+ .market-meta{font-size:9px;line-height:1.45}
+ .pulse-chart{height:225px!important}
+ .portfolio-canvas{height:220px!important}
+ .pulse-tape b{font-size:11px}
+}
+</style>
+
 </head>
 <body>
 
@@ -434,17 +468,17 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 <div class="advice">Invest wisely. Diversify your portfolio, understand the risks and make informed decisions before committing your capital.</div>
 
 <div class="panel"><h3>Digital asset watchlist</h3><div class="tablewrap"><table><thead><tr><th>Asset</th><th>Symbol</th><th>Indicative price</th><th>24h movement</th><th>Market status</th></tr></thead><tbody>
-<tr><td><div class="coin"><span class="coinicon">₿</span><strong>Bitcoin</strong></div></td><td>BTC</td><td><span data-price="BTC">—</span></td><td>—</td><td><span data-change="BTC">—</span></td><td><span class="tag" data-status="BTC">Waiting</span></td></tr>
-<tr><td><div class="coin"><span class="coinicon">Ξ</span><strong>Ethereum</strong></div></td><td>ETH</td><td><span data-price="ETH">—</span></td><td>—</td><td><span data-change="ETH">—</span></td><td><span class="tag" data-status="ETH">Waiting</span></td></tr>
-<tr><td><div class="coin"><span class="coinicon">₮</span><strong>Tether</strong></div></td><td>USDT</td><td><span data-price="USDT">—</span></td><td>—</td><td><span data-change="USDT">—</span></td><td><span class="tag" data-status="USDT">Waiting</span></td></tr>
-<tr><td><div class="coin"><span class="coinicon">◎</span><strong>USD Coin</strong></div></td><td>USDC</td><td><span data-price="USDC">—</span></td><td>—</td><td><span data-change="USDC">—</span></td><td><span class="tag" data-status="USDC">Waiting</span></td></tr>
-<tr><td><div class="coin"><span class="coinicon">◆</span><strong>BNB</strong></div></td><td>BNB</td><td><span data-price="BNB">—</span></td><td>—</td><td><span data-change="BNB">—</span></td><td><span class="tag" data-status="BNB">Waiting</span></td></tr>
-<tr><td><div class="coin"><span class="coinicon">X</span><strong>XRP</strong></div></td><td>XRP</td><td><span data-price="XRP">—</span></td><td>—</td><td><span data-change="XRP">—</span></td><td><span class="tag" data-status="XRP">Waiting</span></td></tr>
-<tr><td><div class="coin"><span class="coinicon">◎</span><strong>Solana</strong></div></td><td>SOL</td><td><span data-price="SOL">—</span></td><td>—</td><td><span data-change="SOL">—</span></td><td><span class="tag" data-status="SOL">Waiting</span></td></tr>
-<tr><td><div class="coin"><span class="coinicon">T</span><strong>TRON</strong></div></td><td>TRX</td><td><span data-price="TRX">—</span></td><td>—</td><td><span data-change="TRX">—</span></td><td><span class="tag" data-status="TRX">Waiting</span></td></tr>
-<tr><td><div class="coin"><span class="coinicon">Ł</span><strong>Litecoin</strong></div></td><td>LTC</td><td><span data-price="LTC">—</span></td><td>—</td><td><span data-change="LTC">—</span></td><td><span class="tag" data-status="LTC">Waiting</span></td></tr>
-<tr><td><div class="coin"><span class="coinicon">Ð</span><strong>Dogecoin</strong></div></td><td>DOGE</td><td><span data-price="DOGE">—</span></td><td>—</td><td><span data-change="DOGE">—</span></td><td><span class="tag" data-status="DOGE">Waiting</span></td></tr>
-<tr><td><div class="coin"><span class="coinicon">₳</span><strong>Cardano</strong></div></td><td>ADA</td><td><span data-price="ADA">—</span></td><td>—</td><td><span data-change="ADA">—</span></td><td><span class="tag" data-status="ADA">Waiting</span></td></tr>
+<tr><td><div class="coin"><span class="coinicon"><img src="https://assets.coingecko.com/coins/images/1/large/bitcoin.png" alt="Bitcoin logo" loading="lazy"></span><strong>Bitcoin</strong></div></td><td>BTC</td><td><span data-price="BTC">—</span></td><td>—</td><td><span data-change="BTC">—</span></td><td><span class="tag" data-status="BTC">Waiting</span></td></tr>
+<tr><td><div class="coin"><span class="coinicon"><img src="https://assets.coingecko.com/coins/images/279/large/ethereum.png" alt="Ethereum logo" loading="lazy"></span><strong>Ethereum</strong></div></td><td>ETH</td><td><span data-price="ETH">—</span></td><td>—</td><td><span data-change="ETH">—</span></td><td><span class="tag" data-status="ETH">Waiting</span></td></tr>
+<tr><td><div class="coin"><span class="coinicon"><img src="https://assets.coingecko.com/coins/images/325/large/Tether.png" alt="Tether logo" loading="lazy"></span><strong>Tether</strong></div></td><td>USDT</td><td><span data-price="USDT">—</span></td><td>—</td><td><span data-change="USDT">—</span></td><td><span class="tag" data-status="USDT">Waiting</span></td></tr>
+<tr><td><div class="coin"><span class="coinicon"><img src="https://assets.coingecko.com/coins/images/6319/large/usdc.png" alt="USD Coin logo" loading="lazy"></span><strong>USD Coin</strong></div></td><td>USDC</td><td><span data-price="USDC">—</span></td><td>—</td><td><span data-change="USDC">—</span></td><td><span class="tag" data-status="USDC">Waiting</span></td></tr>
+<tr><td><div class="coin"><span class="coinicon"><img src="https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png" alt="BNB logo" loading="lazy"></span><strong>BNB</strong></div></td><td>BNB</td><td><span data-price="BNB">—</span></td><td>—</td><td><span data-change="BNB">—</span></td><td><span class="tag" data-status="BNB">Waiting</span></td></tr>
+<tr><td><div class="coin"><span class="coinicon"><img src="https://assets.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png" alt="XRP logo" loading="lazy"></span><strong>XRP</strong></div></td><td>XRP</td><td><span data-price="XRP">—</span></td><td>—</td><td><span data-change="XRP">—</span></td><td><span class="tag" data-status="XRP">Waiting</span></td></tr>
+<tr><td><div class="coin"><span class="coinicon"><img src="https://assets.coingecko.com/coins/images/4128/large/solana.png" alt="Solana logo" loading="lazy"></span><strong>Solana</strong></div></td><td>SOL</td><td><span data-price="SOL">—</span></td><td>—</td><td><span data-change="SOL">—</span></td><td><span class="tag" data-status="SOL">Waiting</span></td></tr>
+<tr><td><div class="coin"><span class="coinicon"><img src="https://assets.coingecko.com/coins/images/1094/large/tron-logo.png" alt="TRON logo" loading="lazy"></span><strong>TRON</strong></div></td><td>TRX</td><td><span data-price="TRX">—</span></td><td>—</td><td><span data-change="TRX">—</span></td><td><span class="tag" data-status="TRX">Waiting</span></td></tr>
+<tr><td><div class="coin"><span class="coinicon"><img src="https://assets.coingecko.com/coins/images/2/large/litecoin.png" alt="Litecoin logo" loading="lazy"></span><strong>Litecoin</strong></div></td><td>LTC</td><td><span data-price="LTC">—</span></td><td>—</td><td><span data-change="LTC">—</span></td><td><span class="tag" data-status="LTC">Waiting</span></td></tr>
+<tr><td><div class="coin"><span class="coinicon"><img src="https://assets.coingecko.com/coins/images/5/large/dogecoin.png" alt="Dogecoin logo" loading="lazy"></span><strong>Dogecoin</strong></div></td><td>DOGE</td><td><span data-price="DOGE">—</span></td><td>—</td><td><span data-change="DOGE">—</span></td><td><span class="tag" data-status="DOGE">Waiting</span></td></tr>
+<tr><td><div class="coin"><span class="coinicon"><img src="https://assets.coingecko.com/coins/images/975/large/cardano.png" alt="Cardano logo" loading="lazy"></span><strong>Cardano</strong></div></td><td>ADA</td><td><span data-price="ADA">—</span></td><td>—</td><td><span data-change="ADA">—</span></td><td><span class="tag" data-status="ADA">Waiting</span></td></tr>
 </tbody></table></div></div>
 </div>
 </section>
@@ -453,7 +487,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 <div class="content">
 <div class="titleline"><div><div class="eyebrow">DIGITAL ASSETS / BITCOIN</div><h1>Bitcoin investment.</h1><div class="sub">Educational product detail and investment flow concept</div></div><span class="demo">DEMO ONLY</span></div>
 <div class="grid two">
-<div class="panel"><div class="coin"><span class="coinicon">₿</span><div><h3 style="margin:0">Bitcoin (BTC)</h3><span class="smallmuted">Digital asset · High volatility</span></div></div><p class="sub" style="margin-top:18px">Bitcoin is a decentralised digital asset. Its price can be highly volatile and transactions may be irreversible.</p><div class="notice warn">No Bitcoin is held, purchased or sold by this prototype.</div><button class="btn" data-go="funds">Explore demo investment plans</button></div>
+<div class="panel"><div class="coin"><span class="coinicon"><img src="https://assets.coingecko.com/coins/images/1/large/bitcoin.png" alt="Bitcoin logo" loading="lazy"></span><div><h3 style="margin:0">Bitcoin (BTC)</h3><span class="smallmuted">Digital asset · High volatility</span></div></div><p class="sub" style="margin-top:18px">Bitcoin is a decentralised digital asset. Its price can be highly volatile and transactions may be irreversible.</p><div class="notice warn">No Bitcoin is held, purchased or sold by this prototype.</div><button class="btn" data-go="funds">Explore demo investment plans</button></div>
 <div class="panel"><h3>Live market data</h3><p class="sub">Open Cryptocurrency to view Bitcoin market pricing and historical chart data from CoinGecko.</p><button class="btn secondary" data-go="crypto">View live crypto market</button></div>
 </div>
 </div>
@@ -560,13 +594,13 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 <div class="titleline"><div><div class="eyebrow">WALLET / PAYOUTS</div><h1>Withdrawal.</h1><div class="sub">Secure withdrawal request concept</div></div></div>
 <div class="grid two">
 <div class="panel formpanel"><h3>Withdrawal request</h3>
-<div class="notice warn">Withdrawals are not available in this demonstration. No real funds are held here.</div>
+<div class="notice warn">Withdrawals are disabled in this demonstration. No real funds are held here. A legitimate service must never require an extra deposit or advance payment to release an existing balance.</div>
 <div class="field"><label>Amount</label><input placeholder="Enter amount"></div>
 <div class="field"><label>Destination</label><select><option>Select verified destination</option><option>Bank account — future integration</option><option>Wallet — future integration</option></select></div>
 <div class="field"><label>Security verification</label><input placeholder="One-time code (backend required)" disabled></div>
 <button class="btn" disabled style="opacity:.5">Submit request — not active</button>
 </div>
-<div class="panel"><h3>Security checks</h3><p class="sub">A production withdrawal flow should verify the signed-in user, available ledger balance, destination ownership, transaction risk and required approvals before any payout.</p></div>
+<div class="panel"><h3>Security checks</h3><p class="sub">A production withdrawal flow should verify the signed-in user, available ledger balance, destination ownership, transaction risk and required approvals before any payout. Any minimum-balance or fee policy must be lawful, disclosed before deposit, and deducted transparently from the available balance—not collected as a surprise payment to unlock a withdrawal.</p></div>
 </div>
 </div>
 </section>
@@ -769,12 +803,17 @@ document.addEventListener("click",event=>{
 });
 
 const COINS = {
- bitcoin:{name:"Bitcoin",symbol:"BTC"},ethereum:{name:"Ethereum",symbol:"ETH"},
- tether:{name:"Tether",symbol:"USDT"},"usd-coin":{name:"USD Coin",symbol:"USDC"},
- binancecoin:{name:"BNB",symbol:"BNB"},ripple:{name:"XRP",symbol:"XRP"},
- solana:{name:"Solana",symbol:"SOL"},tron:{name:"TRON",symbol:"TRX"},
- litecoin:{name:"Litecoin",symbol:"LTC"},dogecoin:{name:"Dogecoin",symbol:"DOGE"},
- cardano:{name:"Cardano",symbol:"ADA"}
+ bitcoin:{name:"Bitcoin",symbol:"BTC",logo:"https://assets.coingecko.com/coins/images/1/large/bitcoin.png"},
+ ethereum:{name:"Ethereum",symbol:"ETH",logo:"https://assets.coingecko.com/coins/images/279/large/ethereum.png"},
+ tether:{name:"Tether",symbol:"USDT",logo:"https://assets.coingecko.com/coins/images/325/large/Tether.png"},
+ "usd-coin":{name:"USD Coin",symbol:"USDC",logo:"https://assets.coingecko.com/coins/images/6319/large/usdc.png"},
+ binancecoin:{name:"BNB",symbol:"BNB",logo:"https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png"},
+ ripple:{name:"XRP",symbol:"XRP",logo:"https://assets.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png"},
+ solana:{name:"Solana",symbol:"SOL",logo:"https://assets.coingecko.com/coins/images/4128/large/solana.png"},
+ tron:{name:"TRON",symbol:"TRX",logo:"https://assets.coingecko.com/coins/images/1094/large/tron-logo.png"},
+ litecoin:{name:"Litecoin",symbol:"LTC",logo:"https://assets.coingecko.com/coins/images/2/large/litecoin.png"},
+ dogecoin:{name:"Dogecoin",symbol:"DOGE",logo:"https://assets.coingecko.com/coins/images/5/large/dogecoin.png"},
+ cardano:{name:"Cardano",symbol:"ADA",logo:"https://assets.coingecko.com/coins/images/975/large/cardano.png"}
 };
 let selectedCoin="bitcoin", selectedRange="24H", chart=null, candleSeries=null, marketCurrency="usd";
 const fmt = (n, currency) => new Intl.NumberFormat("en-US",{style:"currency",currency:currency.toUpperCase(),maximumFractionDigits:n<1?6:2}).format(n);
@@ -795,12 +834,12 @@ function initChart(){
   width:el.clientWidth,height:el.clientHeight,
   layout:{background:{color:"#ffffff"},textColor:"#6c7c88",fontFamily:"Inter, Arial, sans-serif"},
   grid:{vertLines:{color:"#f0f3f5"},horzLines:{color:"#f0f3f5"}},
-  rightPriceScale:{borderColor:"#dfe6eb"},
-  timeScale:{borderColor:"#dfe6eb",timeVisible:true,secondsVisible:false},
+  rightPriceScale:{borderColor:"#dfe6eb",minimumWidth:54,scaleMargins:{top:.12,bottom:.12}},
+  timeScale:{borderColor:"#dfe6eb",timeVisible:true,secondsVisible:false,rightOffset:3,barSpacing:7},
   crosshair:{mode:LightweightCharts.CrosshairMode.Normal}
  });
  candleSeries=chart.addAreaSeries({lineColor:"#2877a8",topColor:"rgba(40,119,168,.24)",bottomColor:"rgba(40,119,168,0)",lineWidth:2});
- new ResizeObserver(()=>{if(chart)chart.applyOptions({width:el.clientWidth,height:el.clientHeight});}).observe(el);
+ const chartResizeObserver=new ResizeObserver(()=>{if(chart&&el.clientWidth>0){chart.applyOptions({width:Math.floor(el.getBoundingClientRect().width),height:Math.floor(el.getBoundingClientRect().height)});chart.timeScale().fitContent();}});chartResizeObserver.observe(el);
 }
 async function loadPrices(){
  const ids=Object.keys(COINS).join(",");
@@ -819,7 +858,7 @@ async function loadPrices(){
 }
 async function loadHistory(){
  const meta=COINS[selectedCoin];
- document.getElementById("selectedCoinTitle").textContent=`${meta.name} (${meta.symbol})`;
+ document.getElementById("selectedCoinTitle").innerHTML=`<span class="asset-heading"><img class="asset-logo" src="${meta.logo}" alt="${meta.name} logo"><span>${meta.name} (${meta.symbol})</span></span>`;
  document.getElementById("marketError").textContent="";
  setStatus("Loading market data");
  if(!window.LightweightCharts){document.getElementById("marketError").textContent="Chart library could not be loaded. Check your connection.";setStatus("Chart unavailable");return;}
