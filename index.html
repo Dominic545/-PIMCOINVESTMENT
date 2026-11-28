@@ -257,6 +257,38 @@ body,button,input,select,textarea{font-weight:400}
 }
 </style>
 
+
+<style id="pimco-classic-footer-and-mobile-portfolio">
+/* Classic, restrained footer shared by every section of the single-page platform. */
+.footer{background:linear-gradient(135deg,#102c46,#183e5c)!important;color:#d5e0e7!important;padding:26px 32px!important;margin:0!important;border-top:1px solid #294b63}
+.footer-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;column-gap:28px;row-gap:18px;align-items:center}
+.footer-brand{display:flex;align-items:center;gap:11px;min-width:145px}
+.footer-mark{width:38px;height:38px;border:1px solid #b18a4a;border-radius:50%;display:grid;place-items:center;color:#e2c28b;font:500 22px Georgia,serif}
+.footer-brand strong{display:block;color:#fff;font:500 17px Georgia,serif;letter-spacing:2px}
+.footer-brand small{display:block;color:#a9bdca;font-size:8px;letter-spacing:1.5px;margin-top:3px}
+.footer-copy{font-size:10px;line-height:1.7;color:#c0ced7;max-width:620px}
+.footer-bottom{grid-column:1/-1;border-top:1px solid #ffffff20;padding-top:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#a9bdca;font-size:9px;line-height:1.6}
+.footer-disclaimer{color:#c3d0d8}
+/* Keep the portfolio canvas in lockstep with the responsive crypto chart. */
+.portfolio-chart-wrap{width:100%;max-width:100%;min-width:0;overflow:hidden}
+.portfolio-canvas{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;height:clamp(245px,31vw,330px)!important;box-sizing:border-box;touch-action:pan-y}
+@media(max-width:900px){.portfolio-canvas{height:clamp(245px,40vw,300px)!important}}
+@media(max-width:650px){
+ .footer{padding:21px 16px calc(88px + env(safe-area-inset-bottom))!important}
+ .footer-inner{grid-template-columns:1fr;gap:12px}
+ .footer-brand{min-width:0}
+ .footer-copy{font-size:10px;max-width:none}
+ .footer-bottom{grid-column:auto;display:grid;gap:5px}
+ .portfolio-chart-wrap{padding:11px!important;border-radius:11px!important}
+ .portfolio-chart-meta{gap:5px;align-items:flex-start}
+ .portfolio-chart-meta strong{font-size:clamp(18px,5.2vw,22px)!important;line-height:1.25;overflow-wrap:anywhere}
+ .portfolio-canvas{height:clamp(245px,72vw,285px)!important;width:100%!important;margin-top:10px!important;border-radius:6px}
+ .portfolio-chart-wrap .chart-toolbar{display:flex;flex-wrap:nowrap;gap:5px;overflow-x:auto;max-width:100%;padding:3px 0 5px;scrollbar-width:none}
+ .portfolio-chart-wrap .chart-toolbar::-webkit-scrollbar{display:none}
+ .portfolio-chart-wrap .chart-toolbar .tag{flex:0 0 auto}
+}
+</style>
+
 </head>
 <body>
 
@@ -764,13 +796,20 @@ body,button,input,select,textarea{font-weight:400}
  </div>
 </div>
 
-<footer class="footer"></footer>
+<footer class="footer" aria-label="PIM CO site footer">
+ <div class="footer-inner">
+  <div class="footer-brand"><span class="footer-mark" aria-hidden="true">P</span><div><strong>PIM CO</strong><small>INVESTMENT PLATFORM</small></div></div>
+  <div class="footer-copy">Independent platform · Market information and portfolio displays are illustrative unless expressly identified as live third-party data.</div>
+  <div class="footer-bottom"><span>© <span id="footerYear">2026</span> PIM CO. All rights reserved.</span><span class="footer-disclaimer">PIM CO is not affiliated with or endorsed by the World Bank or any government institution.</span></div>
+ </div>
+</footer>
 </div>
 </div>
 
 
 <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
 <script>
+const footerYear=document.getElementById('footerYear');if(footerYear)footerYear.textContent=new Date().getFullYear();
 const names={
  home:"Home",dashboard:"Dashboard",markets:"Markets",crypto:"Cryptocurrency",bitcoin:"Bitcoin investment",
  funds:"Investment funds",longterm:"Long-term investing",portfolio:"Portfolio",wallet:"Wallet",deposit:"Deposit",
@@ -976,8 +1015,11 @@ window.addEventListener("load",()=>{if(document.getElementById("crypto").classLi
     const valueEl=document.getElementById('portfolioChartValue');if(valueEl){const current=128450+(price-priceStart)*.35;valueEl.textContent='$'+current.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
    }
   }
-  const refresh=()=>draw();window[canvasId==='pulseCanvas'?'refreshPulseChart':'refreshPortfolioChart']=refresh;
-  window.addEventListener('resize',draw);draw();setInterval(tick,period);
+  const refresh=()=>{requestAnimationFrame(draw);};window[canvasId==='pulseCanvas'?'refreshPulseChart':'refreshPortfolioChart']=refresh;
+  window.addEventListener('resize',refresh,{passive:true});
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>refresh());ro.observe(canvas.parentElement);canvas._resizeObserver=ro;}
+  if(canvasId==='portfolioCanvas'){window.addEventListener('orientationchange',()=>setTimeout(refresh,180),{passive:true});}
+  draw();setInterval(tick,period);
  };
  makeCandles('pulseCanvas',68420.5,1450);
  makeCandles('portfolioCanvas',128450,2100);
