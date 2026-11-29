@@ -121,7 +121,7 @@ body{background:#f5f8fa;overflow-x:hidden}
 .layout{display:block;min-height:0}
 .sidebar{display:none}
 .header{height:62px;padding:0 14px;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(14px)}
-.header:before{content:"PIMCO";font:800 19px Georgia;letter-spacing:2px;color:var(--navy)}
+.header:before{content:"PIM CO";font:800 19px Georgia;letter-spacing:2px;color:var(--navy)}
 .crumb{display:none}
 .headright{margin-left:auto;gap:8px}
 .headright .smallmuted{display:none}
@@ -702,12 +702,12 @@ body,button,input,select,textarea{font-weight:400}
 <div class="content">
 <div class="titleline"><div><div class="eyebrow">CLIENT ACCESS</div><h1>Create your account.</h1><div class="sub">Registration page design</div></div></div>
 <div class="panel formpanel"><h3>Register with PIMCO</h3>
-<div class="notice warn">Preview only. Registration is not connected to authentication or a database.</div>
-<div class="field"><label>Full name</label><input placeholder="Enter your full name"></div>
-<div class="field"><label>Email address</label><input placeholder="name@example.com"></div>
-<div class="field"><label>Password</label><input type="password" placeholder="Create a secure password"></div>
-<div class="field"><label>Confirm password</label><input type="password" placeholder="Confirm password"></div>
-<button class="btn" data-go="verify">Preview email verification</button>
+<div class="notice" id="registerMessage">Create your account using your email address.</div>
+<div class="field"><label>Full name</label><input id="registerFullName" autocomplete="name" placeholder="Enter your full name"></div>
+<div class="field"><label>Email address</label><input id="registerEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+<div class="field"><label>Password</label><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Create a secure password"></div>
+<div class="field"><label>Confirm password</label><input id="registerConfirmPassword" type="password" autocomplete="new-password" placeholder="Confirm password"></div>
+<button class="btn" id="registerSubmit" type="button">Create account</button>
 <p class="sub">Already registered? <a data-go="login" style="color:var(--blue)">Sign in</a></p>
 </div>
 </div>
@@ -717,11 +717,12 @@ body,button,input,select,textarea{font-weight:400}
 <div class="content">
 <div class="titleline"><div><div class="eyebrow">CLIENT ACCESS</div><h1>Welcome back.</h1><div class="sub">Secure account access page design</div></div></div>
 <div class="panel formpanel"><h3>Client login</h3>
-<div class="field"><label>Email address</label><input placeholder="name@example.com"></div>
-<div class="field"><label>Password</label><input type="password" placeholder="Enter password"></div>
-<button class="btn" data-go="dashboard">Preview dashboard</button>
+<div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+<div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password"></div>
+<button class="btn" id="loginSubmit" type="button">Sign in</button>
+<div class="notice" id="loginMessage" role="status" aria-live="polite">Enter your registered email and password.</div>
 <p class="sub" style="margin-top:15px"><a data-go="verify">Verify email</a> &nbsp;·&nbsp; <a data-go="security">Forgot password / security</a></p>
-<div class="notice">Final login will use Supabase Auth and server-side session controls.</div>
+<div class="notice">Your sign-in is handled by Supabase Authentication.</div>
 </div>
 </div>
 </section>
@@ -808,7 +809,7 @@ body,button,input,select,textarea{font-weight:400}
 
 <footer class="footer" aria-label="PIMCO site footer">
  <div class="footer-inner">
-  <div class="footer-brand"><span class="footer-mark" aria-hidden="true">P</span><div><strong>PIMCO</strong><small>INVESTMENT PLATFORM</small></div></div>
+  <div class="footer-brand"><span class="footer-mark" aria-hidden="true">P</span><div><strong>PIM CO</strong><small>INVESTMENT PLATFORM</small></div></div>
   <div class="footer-copy"> Pecific Investment Management Company LLC (PIMCO) is a global invesment management firm founded in 1971 and headquartered in Newport Beach, California, USA With over $1.9 trillion in assets under management, PIMCO is one of the world's largest active fixed-income managers, serving clients in over 80 countries.</div>
   <div class="footer-bottom"><span>© <span id="footerYear">2026</span> PIMCO. All rights reserved.</span><span class="footer-disclaimer">PIMCO, a global leader in investment management, partners with the World Bank to promote financial stability and sustainable development worldwide.</span></div>
  </div>
@@ -1065,19 +1066,68 @@ window.addEventListener("load",()=>{if(document.getElementById("crypto").classLi
 })();
 </script>
 
-<!-- PIMCO SUPABASE CLIENT SETUP (connection foundation only) -->
+<!-- PIM CO Supabase client connection -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  // Uses the Supabase publishable key. Never put a service_role/secret key here.
-  const PIMCO_SUPABASE_URL = "https://cekgjjdckxuplrtuizri.supabase.co";
-  const PIMCO_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_yQ0BTxB7UXgfafaoYetugg_NKUo3Frg";
-
+<script id="pimco-supabase-init">
+(() => {
+  const SUPABASE_URL = 'https://cekgjjdckxuplrtuizri.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_yQ0BTxB7UXgfafaoYetugg_NKUo3Frg';
+  if (!window.supabase || !window.supabase.createClient) {
+    console.error('PIM CO: Supabase library did not load.');
+    return;
+  }
   window.pimcoSupabase = window.supabase.createClient(
-    PIMCO_SUPABASE_URL,
-    PIMCO_SUPABASE_PUBLISHABLE_KEY
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY,
+    { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
   );
-  console.info("PIMCO: Supabase client initialized.");
+  console.info('PIM CO: Supabase client initialized.');
+})();
 </script>
 
+
+<script id="pimco-auth-handlers">
+(()=>{
+ const client=window.pimcoSupabase;
+ const regMessage=document.getElementById('registerMessage');
+ const loginMessage=document.getElementById('loginMessage');
+ const showMessage=(el,msg,isError=false)=>{if(el){el.textContent=msg;el.className=isError?'notice warn':'notice';}};
+ const setBusy=(id,busy,label)=>{const b=document.getElementById(id);if(b){b.disabled=busy;b.textContent=busy?'Please wait…':label;}};
+ if(!client){showMessage(regMessage,'Connection error: Supabase did not load. Check your internet connection and reload.',true);showMessage(loginMessage,'Connection error: Supabase did not load. Check your internet connection and reload.',true);return;}
+ document.getElementById('registerSubmit')?.addEventListener('click',async()=>{
+  const fullName=document.getElementById('registerFullName').value.trim();
+  const email=document.getElementById('registerEmail').value.trim();
+  const password=document.getElementById('registerPassword').value;
+  const confirm=document.getElementById('registerConfirmPassword').value;
+  if(!fullName||!email||!password||!confirm){showMessage(regMessage,'Please complete every field.',true);return;}
+  if(password.length<8){showMessage(regMessage,'Use a password with at least 8 characters.',true);return;}
+  if(password!==confirm){showMessage(regMessage,'The passwords do not match.',true);return;}
+  setBusy('registerSubmit',true,'Create account');
+  try{
+   const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:fullName},emailRedirectTo:window.location.href.split('#')[0]}});
+   if(error)throw error;
+   if(data.session){showMessage(regMessage,'Your account has been created. You are now signed in.');show('dashboard');}
+   else{showMessage(regMessage,'Registration received. Check your email and click the confirmation link before signing in.');}
+  }catch(e){showMessage(regMessage,e.message||'Registration failed. Please try again.',true);}
+  finally{setBusy('registerSubmit',false,'Create account');}
+ });
+ document.getElementById('loginSubmit')?.addEventListener('click',async()=>{
+  const email=document.getElementById('loginEmail').value.trim();
+  const password=document.getElementById('loginPassword').value;
+  if(!email||!password){showMessage(loginMessage,'Enter your email address and password.',true);return;}
+  setBusy('loginSubmit',true,'Sign in');
+  try{
+   const {error}=await client.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   showMessage(loginMessage,'Sign-in successful.');
+   show('dashboard');
+  }catch(e){showMessage(loginMessage,e.message||'Sign-in failed. Please check your details.',true);}
+  finally{setBusy('loginSubmit',false,'Sign in');}
+ });
+ client.auth.onAuthStateChange((event,session)=>{
+  if(event==='SIGNED_IN'&&session){console.info('PIM CO: authenticated session active.');}
+ });
+})();
+</script>
 </body>
 </html>
