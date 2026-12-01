@@ -1129,5 +1129,41 @@ window.addEventListener("load",()=>{if(document.getElementById("crypto").classLi
  });
 })();
 </script>
-</body>
+<script id="pimco-profile-integration">
+(async () => {
+  const client = window.pimcoSupabase;
+  if (!client) return;
+
+  async function loadProfile(session) {
+    if (!session?.user) return;
+
+    const { data, error } = await client
+      .from('profiles')
+      .select('full_name, email')
+      .eq('id', session.user.id)
+      .maybeSingle();
+
+    if (error) {
+      console.error('Profile loading error:', error);
+      return;
+    }
+
+    const name =
+      data?.full_name ||
+      session.user.user_metadata?.full_name ||
+      session.user.email?.split('@')[0] ||
+      'Investor';
+
+    const greeting = document.getElementById('dashboardGreeting');
+    if (greeting) greeting.textContent = `Good morning, ${name}.`;
+  }
+
+  const { data } = await client.auth.getSession();
+  await loadProfile(data.session);
+
+  client.auth.onAuthStateChange((event, session) => {
+    if (session) setTimeout(() => loadProfile(session), 0);
+  });
+})();
+</script></body>
 </html>
